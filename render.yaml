@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: g2g-helper-bot
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: TOKEN
+        sync: false
+      - key: GUILD_ID
+        sync: false
+      - key: EMBED_PERMISSION_ROLE_ID
+        value: "1503246306372620358"
+      - key: GIVEAWAY_ROLE_ID
+        value: "1505419386914209842"
+      - key: UPDATES_ROLE_ID
+        value: "1505419388478816399"
+      - key: BLACKLIST_ROLE_ID
+        value: "1505419387862253648"
+      - key: DATA_DIR
+        value: "./data"
